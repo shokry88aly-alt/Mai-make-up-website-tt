@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make-up World</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: cursive;
+      background: #fff;
+      text-align: center;
+    }
+
+    /* الصفحات */
+    .page {
+      display: none;
+      padding: 20px;
+    }
+    .active {
+      display: block;
+    }
+
+    /* العنوان الرئيسي */
+    h1 {
+      font-size: 36px;
+      font-family: cursive;
+      background: linear-gradient(to right, silver, #ddd, white);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 8px silver;
+    }
+
+    /* البوكسات */
+    .box {
+      border: 2px solid #800020; /* نبيذي */
+      border-radius: 10px;
+      padding: 15px;
+      margin: 10px auto;
+      width: 200px;
+      font-weight: bold;
+      font-family: cursive;
+      color: #800020;
+      box-shadow: 0 0 8px #800020;
+    }
+
+    /* العناوين داخل البوكس */
+    .box-title {
+      color: pink;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    /* صفحة Order now */
+    .order-now {
+      font-size: 32px;
+      font-weight: bold;
+      color: #800020;
+      text-shadow: 0 0 10px #800020;
+    }
+
+    /* صفحة Full this to order */
+    .gold-text {
+      font-size: 28px;
+      background: linear-gradient(to right, gold, #ffd700, orange);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 10px gold;
+      font-weight: bold;
+    }
+    input {
+      display: block;
+      margin: 10px auto;
+      padding: 8px;
+      width: 70%;
+      border: 2px solid pink;
+      border-radius: 10px;
+      box-shadow: 0 0 6px pink;
+    }
+    .submit-btn {
+      background: pink;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 0 10px pink;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* أزرار التنقل */
+    .nav {
+      margin-top: 20px;
+    }
+    .nav button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 12px;
+      background: #800020;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 8px #800020;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الصفحة الأولى -->
+  <div class="page active" id="page1">
+    <h1>Make-up World</h1>
+    <div class="box">Blusher</div>
+    <div class="box">Lip Gloss</div>
+    <div class="box">Mascara</div>
+    <div class="box">Eyeshadow</div>
+    <div class="box">Foundation & Concealer</div>
+  </div>
+
+  <!-- الصفحة الثانية -->
+  <div class="page" id="page2">
+    <h1>Brands</h1>
+    <div class="box">
+      <div class="box-title">Make-up Brand</div>
+      Huda Beauty <br> Selena Make-up <br> Shein
+    </div>
+    <div class="box">
+      <div class="box-title">Bags Brand</div>
+      Zara <br> Gucci <br> Sheglam
+    </div>
+    <div class="box">
+      <div class="box-title">Heels Brand</div>
+      Nike <br> Adidas <br> Louis Vuitton
+    </div>
+  </div>
+
+  <!-- الصفحة الثالثة -->
+  <div class="page" id="page3">
+    <div class="order-now">Order Now</div>
+  </div>
+
+  <!-- الصفحة الرابعة -->
+  <div class="page" id="page4">
+    <div class="gold-text">Full this to order</div>
+    <input type="text" placeholder="Name">
+    <input type="email" placeholder="Email">
+    <input type="tel" placeholder="Phone Number">
+    <input type="text" placeholder="Address">
+    <button class="submit-btn">Submit</button>
+  </div>
+
+  <!-- أزرار التنقل -->
+  <div class="nav">
+    <button onclick="showPage(1)">Page 1</button>
+    <button onclick="showPage(2)">Page 2</button>
+    <button onclick="showPage(3)">Page 3</button>
+    <button onclick="showPage(4)">Page 4</button>
+  </div>
+
+  <script>
+    function showPage(num) {
+      let pages = document.querySelectorAll('.page');
+      pages.forEach(p => p.classList.remove('active'));
+      document.getElementById('page'+num).classList.add('active');
+    }
+  </script>
+</body>
+  </html>
